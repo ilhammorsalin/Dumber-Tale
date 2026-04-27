@@ -1,0 +1,66 @@
+[gd_scene load_steps=10 format=3 uid="uid://brf3i086bns8i"]
+
+[ext_resource type="Texture2D" uid="uid://cbttim586go5k" path="res://Assets/sprites/slime_green.png" id="1_r48bg"]
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_w6mgm"]
+[ext_resource type="PackedScene" uid="uid://r4euyn5pid3t" path="res://Scenes/killzone.tscn" id="2_id4f0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip7n7"]
+atlas = ExtResource("1_r48bg")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6fdp"]
+atlas = ExtResource("1_r48bg")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8uwp"]
+atlas = ExtResource("1_r48bg")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1he3r"]
+atlas = ExtResource("1_r48bg")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cwsr3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip7n7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6fdp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8uwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1he3r")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4105y"]
+radius = 8.0
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource("1_w6mgm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cwsr3")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="killzone" parent="." instance=ExtResource("2_id4f0")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_4105y")
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(0, 5)
+target_position = Vector2(12, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(0, 5)
+target_position = Vector2(-12, 0)

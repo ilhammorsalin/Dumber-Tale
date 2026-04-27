@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=3 uid="uid://dxk7uq37r62ma"]
+
+[ext_resource type="Script" path="res://Scripts/SlimeRed.gd" id="1_nj8vs"]
+[ext_resource type="Texture2D" uid="uid://ilqjcm868gm5" path="res://Assets/sprites/slime_purple.png" id="2_j1dag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3ko4"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddp4n"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_es04n"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgb4e"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic0y0"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbm1o"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k823g"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k54e6"]
+atlas = ExtResource("2_j1dag")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_btohs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3ko4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddp4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es04n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgb4e")
+}],
+"loop": false,
+"name": &"damaged",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic0y0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbm1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k823g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k54e6")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxtui"]
+size = Vector2(16, 15)
+
+[node name="SlimeRed" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_nj8vs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_btohs")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_oxtui")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, -3)
+target_position = Vector2(0, 21)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

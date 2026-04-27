@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwi7ll1uagqnc"]
+
+[ext_resource type="Texture2D" uid="uid://cvrtchv8ullg2" path="res://Neon Assets/Map/main_tileset.png" id="1_40bll"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnom2"]
+size = Vector2(48, 16)
+
+[node name="Platform" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_40bll")
+region_enabled = true
+region_rect = Rect2(16, 80, 48, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bnom2")
+one_way_collision = true
